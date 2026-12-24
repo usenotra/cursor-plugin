@@ -16,7 +16,7 @@ List recent drafts (or open the given ID), summarize them, and apply only the ed
 
 ## Commands
 
-1. If no ID: `list_posts` with `status: "draft"`, `sort: "desc"`, `limit: 10`. Filter `contentType` if specified.
+1. If no ID: `list_posts` with `status: "draft"`, `sort: "desc"`, `limit: 10`. Filter `content_type` if specified.
 2. `get_post` for the selected id(s).
 3. Show title, type, status, createdAt, and markdown.
 4. On edit requests: `update_post` with new `markdown` / `title` only.

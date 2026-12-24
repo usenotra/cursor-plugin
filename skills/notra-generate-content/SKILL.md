@@ -1,6 +1,6 @@
 ---
 name: notra-generate-content
-description: Generate, list, edit, and publish Notra posts (changelogs, blog posts, LinkedIn, Twitter, images) from GitHub and Linear activity. Use when the user asks to write a changelog, launch post, social update, or review Notra drafts.
+description: Generate, list, edit, and publish Notra posts (changelogs, blog posts, LinkedIn, Twitter) from GitHub and Linear activity. Use when the user asks to write a changelog, launch post, social update, or review Notra drafts.
 ---
 
 # Generate Notra content
@@ -23,19 +23,18 @@ Copy and track:
 
 ### 1. Content type
 
-| User intent | `contentType` |
+| User intent | `content_type` |
 | --- | --- |
 | Changelog, release notes, weekly update | `changelog` |
 | Long-form story, launch article | `blog_post` |
 | LinkedIn | `linkedin_post` |
 | Twitter/X | `twitter_post` |
-| Image / visual | `image` |
 
 If unspecified, default to `changelog` for "what shipped" and `blog_post` for a named feature.
 
 ### 2. Lookback
 
-| Cadence | `lookbackWindow` |
+| Cadence | `lookback_window` |
 | --- | --- |
 | Today | `current_day` |
 | Yesterday recap | `yesterday` |
@@ -50,25 +49,25 @@ list_integrations → pick GitHub (and Linear if needed)
 list_brand_identities → use default unless the user names one
 ```
 
-Pass `integrations.github: [<id>, ...]` (and `integrations.linear` when relevant). Do not pass GitHub PATs into generation.
+Pass `integrations.github: [<id>, ...]` (and `integrations.linear` when relevant). Never pass a GitHub token into a tool call.
 
-Optional `dataPoints`: `includePullRequests`, `includeCommits`, `includeReleases` (default true), `includeLinearData` (default false).
+Optional `data_points`: `include_pull_requests`, `include_commits`, `include_releases` (default true), `include_linear_data` (default false).
 
-Optional `selectedItems` to pin specific PRs, commits, tags, or Linear issues.
+Optional `selected_items` to pin specific PRs, commits, tags, or Linear issues. Use `pull_request` to write about exactly one PR, and `brief` to say what the post should cover.
 
 ### 4. Generate and poll
 
 ```
 generate_post → job.id
-get_post_generation_status(jobId) until status is completed | failed | skipped
+get_post_generation_status(job_id) until status is completed | failed | skipped
 ```
 
-Typical runtime is 15–45s. If `failed`, report `error` and stop. Rate limit on generate is 10 requests / minute / org.
+Typical runtime is 15–45s. If `failed`, report `error` and stop.
 
 ### 5. Review
 
 ```
-get_post(postId)  # from job.postId
+get_post(post_id)  # from job.postId
 ```
 
 Present title, type, status, and markdown. Suggest edits; do not publish unless asked.
@@ -90,13 +89,13 @@ Never invent PR numbers, metrics, or quotes. If GitHub data is thin, say so and 
 ## List drafts
 
 ```
-list_posts(status: "draft", contentType: "<type>", limit: 10, sort: "desc")
+list_posts(status: "draft", content_type: "<type>", limit: 10, sort: "desc")
 ```
 
 ## CLI fallback
 
 ```bash
-notra posts generate --content-type changelog --lookback last_7_days --wait
+notra posts generate --content-type changelog --lookback-window last_7_days --wait
 notra posts list --status draft --limit 10
 notra posts get <id> --markdown
 notra posts update <id> --status published

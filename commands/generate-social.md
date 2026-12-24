@@ -17,7 +17,7 @@ Generate social drafts for the requested platforms. One idea per post. Do not pu
 ## Commands
 
 1. `list_integrations` + `list_brand_identities`.
-2. For each requested type, `generate_post` with `contentType` `linkedin_post` or `twitter_post`.
+2. For each requested type, `generate_post` with `content_type` `linkedin_post` or `twitter_post`.
 3. Poll each job, then `get_post`.
 4. If a job completes with nothing worth posting (empty window), say quality-over-volume and do not invent a post.
 

@@ -1,10 +1,8 @@
 {
   "mcpServers": {
     "notra": {
-      "url": "https://mcp.usenotra.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${NOTRA_API_KEY}"
-      }
+      "type": "http",
+      "url": "https://mcp.usenotra.com/mcp"
     }
   }
 }

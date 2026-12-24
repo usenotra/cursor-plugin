@@ -14,13 +14,13 @@ These are Notra org skills, not Cursor plugin skills.
 
 ## Plan
 
-Read existing skills first. Create or update only what the user asked. Confirm before deleting or overwriting `isSystem` skills.
+Read existing skills first. Create or update only what the user asked. Confirm before deleting any skill or overwriting an `isSystem` skill.
 
 ## Commands
 
 1. `list_skills`. If a name is given, `get_skill(name)`.
 2. Create: `create_skill` with kebab-case `name`, trigger `description`, and Markdown `content`.
-3. Update: `update_skill` with `currentName` and changed fields only.
+3. Update: `update_skill` with `current_name` and changed fields only.
 4. Delete: confirm, then `delete_skill`. Skip system skills unless explicitly requested.
 
 Name pattern: lowercase letters, digits, hyphens; max 64.
@@ -44,4 +44,4 @@ Name pattern: lowercase letters, digits, hyphens; max 64.
 ## Next Steps
 
 - Generate a test changelog to see the skill applied
-- Refine brand `customInstructions` if the rule belongs on every post, not a named skill
+- Refine brand `custom_instructions` if the rule belongs on every post, not a named skill

@@ -1,13 +1,13 @@
 ---
-description: Use Notra MCP tools and skills when generating or managing changelogs, brand voice, writing skills, schedules, or GEO visibility.
+description: Use Notra MCP tools and skills for AI visibility (GEO), competitors, content gaps, changelogs, posts, brand voice, and writing skills.
 alwaysApply: false
 ---
 
-When the user asks about Notra, changelogs from GitHub activity, brand voice, reusable writing skills, or GEO visibility:
+When the user asks about Notra, what AI assistants say about their brand, GEO visibility, changelogs from GitHub activity, brand voice, or reusable writing skills:
 
 1. Prefer the connected Notra MCP server over inventing REST calls.
 2. Follow the `notra` skill, then the matching specialized skill.
-3. Confirm before destructive or billed actions (delete, publish, GEO scans, sequence runs, content briefs).
-4. Never commit API keys or GitHub tokens. Store them only in plugin config or `NOTRA_API_KEY`.
+3. Confirm before destructive or billed actions (delete, publish, GEO scans, content briefs).
+4. Sign-in happens in the browser. Never ask for, print, or commit API keys, tracking tokens, or GitHub tokens.
 5. Keep generated drafts as `draft` until the user asks to publish.
 6. Fetch current docs from https://www.usenotra.com/docs/llms.txt when behavior is unclear.

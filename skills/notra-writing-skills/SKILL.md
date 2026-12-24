@@ -42,7 +42,7 @@ Keep `content` concise. Notra injects it during generation.
 ## Update
 
 ```
-update_skill(currentName, name?, description?, content?)
+update_skill(current_name, name?, description?, content?)
 ```
 
 Send only changed fields. Confirm before renaming or replacing a system skill.

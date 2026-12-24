@@ -19,7 +19,7 @@ Generate a `changelog` draft. Do not publish. Name the integrations, brand ident
 
 1. `list_integrations` — GitHub IDs (Linear only if the user wants issue context).
 2. `list_brand_identities` — default unless specified.
-3. `generate_post` with `contentType: "changelog"`, chosen `lookbackWindow`, `integrations.github`.
+3. `generate_post` with `content_type: "changelog"`, chosen `lookback_window`, `integrations.github`.
 4. Poll `get_post_generation_status` until `completed` / `failed` / `skipped`.
 5. `get_post` and show markdown.
 
@@ -28,7 +28,7 @@ If generation fails because PRs are empty or undescriptive, say so. Do not inven
 ## Verification
 
 - Job status `completed` and `postId` set
-- Post `contentType` is `changelog` and `status` is `draft`
+- Post `content_type` is `changelog` and `status` is `draft`
 - Highlights are high-signal; no fabricated PR numbers
 
 ## Summary
