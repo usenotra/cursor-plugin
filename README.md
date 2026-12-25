@@ -1,18 +1,18 @@
 # Notra Cursor plugin
 
-[Notra](https://www.usenotra.com) turns shipped work — merged PRs, releases, commits, Linear issues — into draft changelogs, blog posts, and social updates in your brand voice.
+[Notra](https://www.usenotra.com) shows you what ChatGPT, Claude, Gemini and other AI assistants say about you, finds the prompts you're missing and writes the content to fix it. It also turns shipped work (merged PRs, releases, commits, Linear issues) into draft changelogs, blog posts and social posts in your brand voice.
 
-This plugin packages the [hosted Notra MCP server](https://www.usenotra.com/docs/devtools/mcp), Cursor skills, slash commands, a content agent, and a rule so an agent can operate a Notra workspace from Cursor.
+This plugin packages the [hosted Notra MCP server](https://www.usenotra.com/docs/devtools/mcp), skills, slash commands, an agent and a rule, so you can work with your Notra workspace from Cursor.
 
 ## What you get
 
 | Component | Location | Purpose |
 | --- | --- | --- |
 | MCP | `mcp.json` | Hosted server at `https://mcp.usenotra.com/mcp` |
-| Skills | `skills/` | Workflows for generate, brand, writing skills, workspace setup, GEO |
-| Commands | `commands/` | `/setup-notra`, `/generate-changelog`, `/generate-blog`, `/generate-social`, `/review-drafts`, `/manage-skills` |
-| Agent | `agents/notra-content.md` | Content operator that keeps drafts unpublished until you ask |
-| Rule | `rules/notra.mdc` | MCP-first, confirm destructive/billed actions |
+| Skills | `skills/` | Workflows for AI visibility, content, brand voice, writing skills and workspace setup |
+| Commands | `commands/` | `/setup-notra`, `/check-visibility`, `/generate-changelog`, `/generate-blog`, `/generate-social`, `/review-drafts`, `/manage-skills` |
+| Agent | `agents/notra-content.md` | Checks visibility, drafts content and keeps it unpublished until you ask |
+| Rule | `rules/notra.mdc` | MCP first, confirm destructive and billed actions |
 
 ## Slash commands
 
@@ -20,7 +20,8 @@ Type these in Agent chat (do not pick **Create … skill**):
 
 | Slash | What it does |
 | --- | --- |
-| `/setup-notra` | Connect GitHub + brand voice, generate a test changelog draft |
+| `/setup-notra` | Check the workspace, GitHub and brand voice, generate a test changelog draft |
+| `/check-visibility` | Show your mention rate, who is named instead of you and what to fix first |
 | `/generate-changelog` | Draft a changelog from recent GitHub activity |
 | `/generate-blog` | Draft a launch/blog post |
 | `/generate-social` | Draft LinkedIn and Twitter posts |
@@ -44,58 +45,52 @@ On Teams/Enterprise, **Allow Local Plugin Imports** must be on (Dashboard → Se
 
 ### Marketplace
 
-When published, install from **Customize** and set the API key under **Plugins → Configure**.
+When published, install it from **Customize** and sign in to Notra when Cursor asks.
 
 ## Configure
 
-1. Create a key at [app.usenotra.com](https://app.usenotra.com) → **Developer → API Keys**.
-2. Grant read and write for posts, brand identities, integrations, schedules, chats, and skills.
-3. Set `NOTRA_API_KEY` on the plugin (Customize → Notra → Configure). Do not commit the key.
+1. Open **Customize** and connect the **notra** MCP server.
+2. Sign in to Notra in the browser and pick a workspace. There is no API key to create or store.
 
-The hosted MCP also supports [OAuth discovery](https://mcp.usenotra.com/.well-known/oauth-protected-resource). This plugin uses a bearer API key so team marketplaces can inject the secret via plugin variables.
+You need a Notra account. [Create one](https://app.usenotra.com) if you don't have one yet.
 
-Optional CLI (same key):
-
-```bash
-npm i -g notra
-notra init --api-key ntra_...
-```
+If you can't sign in with a browser, add the server to your own `mcp.json` with an API key instead, as shown in the [MCP docs](https://www.usenotra.com/docs/devtools/mcp).
 
 ## Skills
 
 | Skill | When to use |
 | --- | --- |
-| `setup-notra` | `/setup-notra` — first-time connect |
+| `notra-geo` | AI visibility, competitors, content gaps, briefs, AI traffic |
+| `setup-notra` | `/setup-notra` for the first connection |
 | `generate-changelog` | `/generate-changelog` |
 | `generate-blog` | `/generate-blog` |
 | `generate-social` | `/generate-social` |
 | `review-drafts` | `/review-drafts` |
 | `manage-skills` | `/manage-skills` for Notra org writing skills |
 | `notra` | Router: product overview, auth, which skill to load |
-| `notra-generate-content` | Changelogs, blogs, LinkedIn, Twitter, images |
+| `notra-generate-content` | Changelogs, blogs, LinkedIn, Twitter |
 | `notra-brand-voice` | Tone, audience, website scrape |
 | `notra-writing-skills` | Org writing skills such as `humanizer` |
-| `notra-workspace` | GitHub connect, cron schedules, chats |
-| `notra-geo` | GEO visibility, competitors, briefs, AI traffic |
+| `notra-workspace` | Integrations, schedules, Autopilot approvals |
 
 Notra **writing skills** (`list_skills`, `create_skill`, …) live in your Notra org and run during generation. They are separate from these Cursor skills.
 
 ## MCP tools
 
-The server is [`@usenotra/mcp`](https://github.com/usenotra/notra-mcp). Cursor may show names with or without a `notra_` prefix.
+The server is [`@usenotra/mcp`](https://github.com/usenotra/notra-mcp). It covers AI visibility, competitors, content gaps, AI traffic and web analytics, posts, Notra Sites, brand identities, writing skills and Autopilot. AI visibility needs a plan that includes GEO.
 
-Coverage includes posts, brand identities, GitHub integrations, schedules, chats, writing skills, GEO (plan-gated), and `submit_feedback`.
+Scans and content briefs use billed AI credits, so the agent asks before starting them.
 
-GEO scans, sequence runs, and content briefs use billed AI credits — the agent asks before starting them.
+Connecting integrations and creating schedules happens in the [dashboard](https://app.usenotra.com).
 
 ## Typical flow
 
-1. `/setup-notra` — connect GitHub and brand voice, generate a test changelog.
-2. `/generate-changelog` — weekly draft from `last_7_days`.
-3. `/review-drafts` — edit markdown; publish only when you say so.
-4. Optional: `/generate-blog` or `/generate-social`.
+1. `/setup-notra` checks the workspace, GitHub and brand voice.
+2. `/check-visibility` shows where AI assistants name others and not you.
+3. `/generate-changelog` or `/generate-blog` drafts a post about what you shipped.
+4. `/review-drafts` edits the draft and publishes only when you say so.
 
-Event-based release/push triggers are configured in the Notra dashboard (Automation → Events). Cron schedules can be created through MCP.
+Recurring drafts and GitHub release triggers are set up under **Schedules & alerts** in the dashboard.
 
 ## Docs
 

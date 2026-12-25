@@ -1,6 +1,6 @@
 ---
 name: notra-workspace
-description: Set up a Notra workspace: API key, GitHub integrations, schedules, and chats. Use for first-time setup, connecting repos, cron automations, or Notra chat sessions.
+description: "Set up and check a Notra workspace: sign-in, GitHub and Linear integrations, schedules, and Autopilot. Use for first-time setup, connecting repos, recurring drafts, or approving Autopilot work."
 ---
 
 # Notra workspace
@@ -8,69 +8,41 @@ description: Set up a Notra workspace: API key, GitHub integrations, schedules, 
 ## First-time setup
 
 ```
-- [ ] API key works (list_integrations or list_brand_identities)
+- [ ] Signed in, and whoami shows the right workspace
+- [ ] A project exists, so Notra can track AI visibility
 - [ ] GitHub repo connected
-- [ ] Brand identity exists (scrape or manual)
-- [ ] Optional weekly changelog schedule
-- [ ] Generate one test changelog and leave it draft
+- [ ] Brand identity exists (from a website or manual)
+- [ ] One test changelog generated and left as draft
 ```
 
-Keys: [app.usenotra.com](https://app.usenotra.com) → Developer → API Keys. Grant posts, brand identities, integrations, schedules, chats, and skills.
+The plugin signs in with OAuth. If the server asks for it, the user connects **notra** in **Customize** and picks a workspace in the browser. To switch workspaces, disconnect and sign in again.
 
-Private GitHub repos need a classic PAT with `repo` scope. Public repos do not. Never print the PAT.
+## GitHub and Linear
 
-## GitHub
+`list_integrations` shows what is connected. Its IDs are what `generate_post` needs. `list_github_activity` shows what shipped.
 
-```
-create_github_integration(owner, repo, branch?, token?)
-list_integrations
-```
+The user connects or removes integrations under **Integrations** at [app.usenotra.com](https://app.usenotra.com). GitHub uses the Notra GitHub App, for public and private repos. Never ask for a GitHub token.
 
-Notra reads PR titles/descriptions, labels, releases, default-branch commits, and repo metadata. It does not write to GitHub.
+## Schedules and release triggers
 
-IDs from `list_integrations` are what `generate_post` and `create_schedule` need.
+Read them with `list_schedules`, `list_schedule_runs`, and `list_event_triggers`. The user creates and changes them under **Schedules & alerts** in the dashboard. Recommend leaving publishing off so drafts can be reviewed.
 
-`delete_integration` disables related schedules/events — confirm first.
-
-Linear: list/delete via MCP; create Linear from the dashboard. Slack is on the roadmap.
-
-## Schedules (UTC)
+## Autopilot
 
 ```
-create_schedule
-  name
-  sourceType: "cron"
-  sourceConfig.cron: { frequency, hour, minute, dayOfWeek?, dayOfMonth? }
-  targets.repositoryIds: [...]   # integration/repo IDs from list_integrations
-  outputType: changelog | blog_post | linkedin_post | twitter_post | image
-  enabled: true
-  autoPublish: false             # unless the user wants auto-publish
-  lookbackWindow: last_7_days
+get_autopilot_status
+get_autopilot_brief               # today's brief
+list_autopilot_approvals          # what waits for a yes
+act_on_autopilot_item             # one item at a time, with the action you just read
+list_autopilot_runs / get_autopilot_run
 ```
 
-| Frequency | Extra field |
-| --- | --- |
-| `daily` | hour, minute |
-| `weekly` | `dayOfWeek` 0=Sunday … 6=Saturday |
-| `monthly` | `dayOfMonth` 1–31 |
-
-Leave `autoPublish` false so drafts can be reviewed.
-
-Example: Friday 17:00 UTC weekly changelog, last 7 days.
-
-Event-based release/push triggers are configured in the dashboard (Automation → Events). MCP covers cron schedules, not webhook trigger CRUD.
-
-## Chats
-
-Use `create_chat` / `post_chat_message` to refine copy inside Notra's editor chat. `get_chat_by_external_channel` looks up Discord/Slack threads.
+If several projects run Autopilot, pass `project_id` from `list_projects`. Confirm each item before `act_on_autopilot_item`. `merge` publishes on the live site and `write` uses AI credits. Confirm before `run_autopilot` too.
 
 ## CLI fallback
 
 ```bash
-notra auth login
-notra integrations github --owner acme --repo app
-notra brands generate --website-url https://acme.com --wait
-notra schedules create --name "Weekly changelog" --frequency weekly --hour 17 --minute 0 --day-of-week 5 --output-type changelog --lookback last_7_days --enabled
+npx notra auth login
+npx notra integrations list
+npx notra brands generate --website-url https://acme.com --wait
 ```
-
-Install: `npm i -g notra` or `npx notra`.

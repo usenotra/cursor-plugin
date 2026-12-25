@@ -11,7 +11,7 @@ Brand identity is injected into every generation. Incomplete settings produce ge
 
 ```
 list_brand_identities
-get_brand_identity(brandIdentityId)  # use isDefault when unspecified
+get_brand_identity(brand_identity_id)  # use isDefault when unspecified
 ```
 
 Report name, company, tone, audience, language, custom instructions, and whether it is default.
@@ -19,9 +19,9 @@ Report name, company, tone, audience, language, custom instructions, and whether
 ## Generate from a website
 
 ```
-generate_brand_identity(websiteUrl, name?)
-get_brand_identity_generation_status(jobId)  # 30–60s typical
-get_brand_identity(id)                       # review, then refine
+generate_brand_identity(website_url, name?)
+get_brand_identity_generation_status(job_id)  # 30–60s typical
+get_brand_identity(brand_identity_id)                       # review, then refine
 ```
 
 Confirm the extracted company name, description, tone, and audience with the user before treating them as final.
@@ -33,17 +33,17 @@ Confirm the extracted company name, description, tone, and audience with the use
 | Field | Notes |
 | --- | --- |
 | `name` | 1–120 chars |
-| `websiteUrl` | Homepage or about page |
-| `companyName` | Product/company name |
-| `companyDescription` | 10–4000 chars; 2–4 sentences |
-| `toneProfile` | `Conversational` \| `Professional` \| `Casual` \| `Formal` |
-| `customTone` | Freeform override, max 1000 |
-| `customInstructions` | Max 4000. Style rules, not content topics |
+| `website_url` | Homepage or about page |
+| `company_name` | Product/company name |
+| `company_description` | 10–4000 chars; 2–4 sentences |
+| `tone_profile` | `Conversational` \| `Professional` \| `Casual` \| `Formal` |
+| `custom_tone` | Freeform override, max 1000 |
+| `custom_instructions` | Max 4000. Style rules, not content topics |
 | `audience` | 10–1000 chars. Be specific |
 | `language` | Content language enum from the tool schema |
-| `isDefault` | Only `true` is valid; makes this the org default |
+| `is_default` | Only `true` is valid; makes this the org default |
 
-Do not delete the default identity. `delete_brand_identity` disables automations that reference it — confirm first.
+Deleting an identity disables the automations that use it. The user does that in the dashboard.
 
 ## Tone presets
 

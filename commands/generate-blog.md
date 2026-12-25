@@ -17,8 +17,8 @@ Generate one `blog_post` draft with a single narrative (not a changelog dump). K
 ## Commands
 
 1. `list_integrations` + `list_brand_identities`.
-2. Optionally `list_posts` with `contentType: changelog` for the same window to see what shipped.
-3. `generate_post` with `contentType: "blog_post"`, lookback, `integrations.github`. Pin `selectedItems` if the user named a PR, tag, or commit.
+2. Optionally `list_posts` with `content_type: changelog` for the same window to see what shipped.
+3. `generate_post` with `content_type: "blog_post"`, lookback, `integrations.github`. Pin `selected_items` if the user named a PR, tag, or commit.
 4. Poll `get_post_generation_status`, then `get_post`.
 
 Structure to preserve: hook, problem, solution, impact, next steps. No invented metrics.
